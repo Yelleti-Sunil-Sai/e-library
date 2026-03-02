@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { ArrowRight, Calendar, Send, Pencil } from 'lucide-react'
+import { ArrowRight, Calendar, Send, Pencil, StickyNote } from 'lucide-react'
 import { format } from 'date-fns'
 import { useAuth } from '@/lib/auth-context'
 import { useToast } from '@/hooks/use-toast'
@@ -88,6 +88,12 @@ export function PaperCardWithActions({ paper, showAuthor = true }: PaperCardWith
                 Publish
               </Button>
             )}
+            <Link href={`/papers/${paper.id}#notes`}>
+              <Button size="sm" variant="outline" className="gap-1">
+                <StickyNote className="w-3 h-3" />
+                Notes
+              </Button>
+            </Link>
             <Link href={`/papers/${paper.id}`}>
               <Button size="sm" variant="ghost" className="gap-1">
                 View

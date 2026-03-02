@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { NotificationBell } from '@/components/notification-bell'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { BookOpen, LogOut, Home, FileText, Plus } from 'lucide-react'
+import { BookOpen, LogOut, Home, FileText, Plus, StickyNote } from 'lucide-react'
 
 export function Navbar() {
   const { user, logout } = useAuth()
@@ -39,6 +39,13 @@ export function Navbar() {
               <Button variant="ghost" className="gap-2">
                 <FileText className="w-4 h-4" />
                 <span className="hidden sm:inline">Browse</span>
+              </Button>
+            </Link>
+
+            <Link href="/notes">
+              <Button variant="ghost" className="gap-2">
+                <StickyNote className="w-4 h-4" />
+                <span className="hidden sm:inline">My Notes</span>
               </Button>
             </Link>
 

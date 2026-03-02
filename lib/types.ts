@@ -17,6 +17,26 @@ export interface Paper {
   status: 'draft' | 'published'
 }
 
+export interface Note {
+  id: string
+  paperId: string
+  content: string
+  createdAt: Date
+  updatedAt: Date
+  userId: string
+  color?: string
+}
+
+export interface ResearchNote {
+  id: string
+  title: string
+  content: string
+  createdAt: Date
+  updatedAt: Date
+  userId: string
+  tags?: string[]
+}
+
 export interface AuthContextType {
   user: User | null
   isLoading: boolean
@@ -27,4 +47,13 @@ export interface AuthContextType {
   addPaper: (paper: Paper) => void
   updatePaper: (id: string, paper: Partial<Paper>) => void
   deletePaper: (id: string) => void
+  notes: Note[]
+  addNote: (note: Note) => void
+  updateNote: (id: string, content: string) => void
+  deleteNote: (id: string) => void
+  getNotesByPaper: (paperId: string) => Note[]
+  researchNotes: ResearchNote[]
+  addResearchNote: (note: ResearchNote) => void
+  updateResearchNote: (id: string, updates: Partial<ResearchNote>) => void
+  deleteResearchNote: (id: string) => void
 }

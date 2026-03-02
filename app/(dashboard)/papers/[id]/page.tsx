@@ -22,6 +22,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { PaperVersionHistory } from '@/components/paper-version-history'
+import { PaperNotes } from '@/components/paper-notes'
 import Link from 'next/link'
 import { format } from 'date-fns'
 import { useToast } from '@/hooks/use-toast'
@@ -406,6 +407,11 @@ export default function PaperDetailPage() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Notes Section */}
+      <div id="notes">
+        <PaperNotes paperId={paperId} />
+      </div>
 
       {/* Related Papers (if not a user paper) */}
       {!isUserPaper && (

@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { ArrowRight, Calendar } from 'lucide-react'
+import { ArrowRight, Calendar, StickyNote } from 'lucide-react'
 import { format } from 'date-fns'
 
 interface PaperCardProps {
@@ -57,18 +57,26 @@ export function PaperCard({ paper, showAuthor = true }: PaperCardProps) {
           )}
         </div>
 
-        {/* Date and Link */}
+        {/* Date and Actions */}
         <div className="flex items-center justify-between pt-2 border-t border-border">
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
             <Calendar className="w-3 h-3" />
             {format(new Date(paper.updatedAt), 'MMM d, yyyy')}
           </div>
-          <Link href={`/papers/${paper.id}`}>
-            <Button size="sm" variant="ghost" className="gap-1">
-              View
-              <ArrowRight className="w-3 h-3" />
-            </Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link href={`/papers/${paper.id}#notes`}>
+              <Button size="sm" variant="outline" className="gap-1">
+                <StickyNote className="w-3 h-3" />
+                Notes
+              </Button>
+            </Link>
+            <Link href={`/papers/${paper.id}`}>
+              <Button size="sm" variant="ghost" className="gap-1">
+                View
+                <ArrowRight className="w-3 h-3" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </CardContent>
     </Card>

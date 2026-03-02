@@ -2,6 +2,7 @@
 
 import { AuthProvider, useAuth } from '@/lib/auth-context'
 import { Navbar } from '@/components/navbar'
+import { AIChatbot } from '@/components/ai-chatbot'
 import { redirect } from 'next/navigation'
 import { useEffect } from 'react'
 
@@ -35,6 +36,7 @@ function DashboardLayoutContent({
       <main className="min-h-[calc(100vh-65px)]">
         {children}
       </main>
+      <AIChatbot />
     </>
   )
 }
